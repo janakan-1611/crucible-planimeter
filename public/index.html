@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171a20">
+  <meta name="description" content="Trace territory through a molten foundry in Crucible Planimeter.">
+  <title>Crucible Planimeter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FOUNDRY TERRITORY CONTROL</p>
+        <h1>CRUCIBLE <span>PLANIMETER</span></h1>
+      </div>
+      <div class="badge">FIELD TEST · 01</div>
+    </header>
+
+    <section class="status-grid" aria-label="Game status">
+      <div class="stat"><span>LEVEL</span><strong id="levelValue">1 / 20</strong></div>
+      <div class="stat"><span>AREA SECURED</span><strong id="areaValue">0%</strong></div>
+      <div class="stat"><span>SCORE</span><strong id="scoreValue">0</strong></div>
+      <div class="stat"><span>LIVES</span><strong id="livesValue">3</strong></div>
+    </section>
+
+    <section class="game-panel">
+      <div class="panel-heading">
+        <div>
+          <h2 id="stageTitle">Calm Furnace</h2>
+          <p id="stageText">Trace from the safe boundary and reconnect to enclose territory.</p>
+        </div>
+        <div class="gravity-box">
+          <span>GRAVITY</span>
+          <strong id="gravityValue">↓ DOWN</strong>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="700" height="500" aria-label="Crucible Planimeter game board"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow">MOLTEN-SLAG PLANIMETER</p>
+            <h2 id="overlayTitle">Secure the foundry</h2>
+            <p id="overlayMessage">Move from the blue boundary, draw a trail through open cells, then reconnect to claim territory. Avoid the orange slag crusts.</p>
+            <div id="levelPicker" class="level-picker">
+              <label for="startLevelSelect">START STAGE</label>
+              <select id="startLevelSelect" aria-label="Select starting level"></select>
+            </div>
+            <button id="startButton" class="primary-button">START LEVEL 1</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="desktop-hint">KEYBOARD: W A S D / ARROW KEYS · PAUSE: SPACE</div>
+        <div class="mobile-pad" aria-label="Touch controls">
+          <button data-dir="up" aria-label="Move up">▲</button>
+          <div>
+            <button data-dir="left" aria-label="Move left">◀</button>
+            <button data-dir="down" aria-label="Move down">▼</button>
+            <button data-dir="right" aria-label="Move right">▶</button>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button id="pauseButton" class="secondary-button">PAUSE</button>
+          <button id="restartButton" class="secondary-button">RESTART</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="info-card">
+        <h3>HOW TO PLAY</h3>
+        <p>Start on the blue safe rim. Move into the dark grid to draw a boundary line. Return to any secured tile to close the shape and capture empty regions that contain no slag crust.</p>
+      </article>
+      <article class="info-card">
+        <h3>FOUNDRY WARNING</h3>
+        <p>Gravity rotates clockwise every few moves (faster in deeper levels). Slag crusts drift in the new gravity direction. A trail touched by a crust is lost, so plan your route before the shift.</p>
+      </article>
+      <article class="info-card leaderboard">
+        <h3>TOP SCORES</h3>
+        <ol id="scoreList"><li>Scores appear after a completed run.</li></ol>
+      </article>
+    </section>
+
+    <footer>CRUCIBLE PLANIMETER · HTML5 CANVAS · NODE / EXPRESS</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
