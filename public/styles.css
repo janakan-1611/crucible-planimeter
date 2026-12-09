@@ -53,7 +53,10 @@ canvas { display:block; width:100%; height:auto; touch-action:none; }
 .level-picker input { width:128px; }
 .level-picker select { cursor:pointer; }
 .primary-button,.secondary-button,.mobile-pad button { border:0; border-radius:7px; font-weight:700; cursor:pointer; }
+.primary-button:focus-visible,.secondary-button:focus-visible,.mobile-pad button:focus-visible,.level-picker input:focus-visible,.level-picker select:focus-visible,canvas:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
 .primary-button { background:var(--orange); color:#1b1b1b; padding:12px 20px; margin-top:8px; }
+.primary-button:hover { filter:brightness(1.06); }
+.secondary-button:hover,.mobile-pad button:hover { background:#3a4554; }
 .control-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:13px; }
 .desktop-hint { color:var(--muted); font-size:10px; letter-spacing:.5px; }
 .action-buttons { display:flex; gap:8px; }
@@ -86,8 +89,8 @@ footer { color:#687483; text-align:center; font-size:9px; letter-spacing:1.5px; 
   .mobile-pad { display:block; width:100%; order:1; }
   .mobile-pad > div { margin-top:4px; }
   .mobile-pad button { width:48px; height:39px; }
-  .action-buttons { order:2; width:100%; justify-content:center; }
-  .secondary-button { flex:1; max-width:150px; }
+  .action-buttons { order:2; width:100%; justify-content:center; flex-wrap:wrap; }
+  .secondary-button { flex:1; min-width:92px; max-width:140px; }
   .bottom-grid { grid-template-columns:1fr; }
   .info-card { padding:12px; }
 }
