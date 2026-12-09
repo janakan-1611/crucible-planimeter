@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const { readScores, validateScorePayload, addScore } = require("./lib/scores");
+const LEVELS = require("./public/levels");
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -20,7 +21,17 @@ function createApp(options = {}) {
   app.use(express.static(PUBLIC_DIR));
 
   app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, game: "Crucible Planimeter", timestamp: new Date().toISOString() });
+    res.json({ ok: true, game: "Crucible Planimeter", totalLevels: LEVELS.length, timestamp: new Date().toISOString() });
+  });
+
+  app.get("/api/levels", (_req, res) => {
+    res.json(LEVELS.map((lvl, idx) => ({
+      level: idx + 1,
+      title: lvl.title,
+      targetPercent: Math.round(lvl.target * 100),
+      gravityEvery: lvl.gravityEvery,
+      crustCount: lvl.crusts.length
+    })));
   });
 
   app.get("/api/scores", (_req, res) => {
