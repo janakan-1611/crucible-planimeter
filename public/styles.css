@@ -43,10 +43,12 @@ canvas { display:block; width:100%; height:auto; touch-action:none; }
 .overlay-card { width:min(420px,100%); padding:24px; text-align:center; background:#202630; border:1px solid #586574; border-radius:12px; box-shadow:0 15px 50px #0008; }
 .overlay-card h2 { font:700 30px "Barlow Condensed",sans-serif; margin:6px 0 8px; }
 .overlay-card p:not(.eyebrow) { color:#bdc7d2; font-size:13px; line-height:1.65; }
-.level-picker { display:flex; align-items:center; justify-content:center; gap:10px; margin:12px 0 6px; }
+.level-picker { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 10px; margin:12px 0 6px; }
 .level-picker.hidden { display:none; }
 .level-picker label { color:var(--muted); font-size:10px; font-weight:700; letter-spacing:1.2px; }
-.level-picker select { background:#151a22; color:var(--text); border:1px solid #4b5868; border-radius:6px; padding:6px 10px; font:600 12px Inter,sans-serif; cursor:pointer; }
+.level-picker input,.level-picker select { background:#151a22; color:var(--text); border:1px solid #4b5868; border-radius:6px; padding:6px 10px; font:600 12px Inter,sans-serif; }
+.level-picker input { width:128px; }
+.level-picker select { cursor:pointer; }
 .primary-button,.secondary-button,.mobile-pad button { border:0; border-radius:7px; font-weight:700; cursor:pointer; }
 .primary-button { background:var(--orange); color:#1b1b1b; padding:12px 20px; margin-top:8px; }
 .control-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:13px; }

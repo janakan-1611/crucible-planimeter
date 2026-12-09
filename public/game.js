@@ -8,6 +8,7 @@
   const overlayMessage = document.getElementById("overlayMessage");
   const startButton = document.getElementById("startButton");
   const levelPicker = document.getElementById("levelPicker");
+  const playerNameInput = document.getElementById("playerNameInput");
   const startLevelSelect = document.getElementById("startLevelSelect");
 
   const COLS = 14;
@@ -150,7 +151,8 @@
 
   let grid, player, trail, crusts, level, score, lives, actions, gravity;
   let running = false, paused = false, finished = false;
-  let currentName = "Player";
+  let currentName = localStorage.getItem("crucible_player_name") || "Player";
+  playerNameInput.value = currentName === "Player" ? "" : currentName;
 
   function getStageConfig(stage) {
     return LEVELS[Math.max(0, Math.min(TOTAL_LEVELS - 1, stage - 1))];
@@ -453,6 +455,9 @@
   }
 
   function defaultStart() {
+    const entered = (playerNameInput.value || "").trim().slice(0, 18);
+    currentName = entered || "Player";
+    localStorage.setItem("crucible_player_name", currentName);
     const chosenLevel = Math.max(1, Math.min(TOTAL_LEVELS, Number(startLevelSelect.value) || 1));
     score = 0; lives = 3;
     setupStage(chosenLevel);
