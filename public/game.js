@@ -323,6 +323,7 @@
     startButton.textContent = buttonText;
     levelPicker.classList.toggle("hidden", !showPicker);
     overlay.classList.remove("hidden");
+    requestAnimationFrame(() => startButton.focus({ preventScroll: true }));
   }
 
   async function saveScore() {

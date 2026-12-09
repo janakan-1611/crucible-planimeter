@@ -29,11 +29,11 @@
       <div class="panel-heading">
         <div>
           <h2 id="stageTitle">Calm Furnace</h2>
-          <p id="stageText">Trace from the safe boundary and reconnect to enclose territory.</p>
+          <p id="stageText" aria-live="polite">Trace from the safe boundary and reconnect to enclose territory.</p>
         </div>
         <div class="gravity-box">
           <span>GRAVITY</span>
-          <strong id="gravityValue">↓ DOWN</strong>
+          <strong id="gravityValue" aria-live="polite">↓ DOWN</strong>
         </div>
       </div>
 
@@ -42,8 +42,8 @@
       </div>
 
       <div class="canvas-wrap">
-        <canvas id="gameCanvas" width="700" height="500" aria-label="Crucible Planimeter game board"></canvas>
-        <div id="overlay" class="overlay">
+        <canvas id="gameCanvas" width="700" height="500" tabindex="0" aria-label="Crucible Planimeter game board"></canvas>
+        <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
           <div class="overlay-card">
             <p class="eyebrow">MOLTEN-SLAG PLANIMETER</p>
             <h2 id="overlayTitle">Secure the foundry</h2>
