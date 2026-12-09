@@ -218,7 +218,9 @@
     const targetPercent = Math.round(cfg.target * 100);
     const movesLeft = cfg.gravityEvery - (actions % cfg.gravityEvery);
     document.getElementById("levelValue").textContent = `${level || 1} / ${TOTAL_LEVELS}`;
-    document.getElementById("areaValue").textContent = `${percent}% / ${targetPercent}%`;
+    const areaEl = document.getElementById("areaValue");
+    areaEl.textContent = `${percent}% / ${targetPercent}%`;
+    areaEl.classList.toggle("ok", safe / total >= cfg.target);
     document.getElementById("scoreValue").textContent = score.toLocaleString();
     document.getElementById("livesValue").textContent = lives;
     document.getElementById("gravityValue").textContent = `${DIRECTIONS[gravity].label} · ${movesLeft}`;
@@ -419,7 +421,7 @@
         updateHud();
         showOverlay(
           `LEVEL ${level} COMPLETE`,
-          `${cfg.title} secured! ${bonusText} Next up: ${nextCfg.title} (${Math.round(nextCfg.target * 100)}% target, gravity every ${nextCfg.gravityEvery} moves).`,
+          `${cfg.title} secured! ${bonusText} Score: ${score.toLocaleString()} · Lives: ${lives}. Next: ${nextCfg.title} (${Math.round(nextCfg.target * 100)}% target, shift every ${nextCfg.gravityEvery} moves).`,
           `START LEVEL ${nextLevel}`,
           false
         );
