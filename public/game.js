@@ -11,6 +11,7 @@
   const playerNameInput = document.getElementById("playerNameInput");
   const startLevelSelect = document.getElementById("startLevelSelect");
   const fieldBadge = document.getElementById("fieldBadge");
+  const soundButton = document.getElementById("soundButton");
 
   const COLS = 14;
   const ROWS = 10;
@@ -155,6 +156,37 @@
   let bestLevel = Math.max(1, Math.min(TOTAL_LEVELS, Number(localStorage.getItem("crucible_best_level")) || 1));
   let currentName = localStorage.getItem("crucible_player_name") || "Player";
   playerNameInput.value = currentName === "Player" ? "" : currentName;
+
+  let soundEnabled = localStorage.getItem("crucible_sound") !== "off";
+  let audioCtx = null;
+
+  function playTone(freq, duration = 0.08, type = "sine", gainVal = 0.06) {
+    if (!soundEnabled || typeof window === "undefined") return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    try {
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_err) {
+      // Ignore audio autoplay errors
+    }
+  }
+
+  function updateSoundButton() {
+    if (!soundButton) return;
+    soundButton.textContent = soundEnabled ? "SOUND: ON" : "SOUND: OFF";
+    soundButton.setAttribute("aria-pressed", String(soundEnabled));
+  }
 
   function updateBestBadge() {
     if (fieldBadge) {
@@ -365,6 +397,7 @@
     trail.forEach(({x,y}) => { grid[y][x] = SAFE; captured++; });
     trail = [];
     score += captured * 10;
+    playTone(520, 0.11, "triangle", 0.07);
   }
 
   function rotateGravity() {
@@ -384,11 +417,16 @@
         grid[c.y][c.x] = CRUST;
       }
     });
-    if (hitTrail || trail.some(t => crusts.some(c => c.x === t.x && c.y === t.y))) loseLife();
+    if (hitTrail || trail.some(t => crusts.some(c => c.x === t.x && c.y === t.y))) {
+      loseLife();
+    } else {
+      playTone(220, 0.07, "sine", 0.04);
+    }
   }
 
   function loseLife() {
     lives--;
+    playTone(130, 0.22, "sawtooth", 0.07);
     trail.forEach(({x,y}) => { if (grid[y][x] === TRAIL) grid[y][x] = EMPTY; });
     trail = [];
     if (lives <= 0) {
@@ -569,11 +607,20 @@
     );
   });
 
+  if (soundButton) {
+    soundButton.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem("crucible_sound", soundEnabled ? "on" : "off");
+      updateSoundButton();
+      if (soundEnabled) playTone(440, 0.07, "sine", 0.05);
+    });
+  }
   document.getElementById("pauseButton").addEventListener("click", togglePause);
   document.getElementById("restartButton").addEventListener("click", defaultStart);
   startButton.onclick = defaultStart;
 
   // Draw a preview board before the first run.
+  updateSoundButton();
   updateBestBadge();
   populateLevelSelect();
   score = 0; lives = 3; setupStage(1);
