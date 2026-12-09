@@ -262,6 +262,13 @@
       }
     }
 
+    // Active gravity edge indicator
+    ctx.fillStyle = "rgba(255, 155, 72, 0.72)";
+    if (gravity === "down") ctx.fillRect(0, H - 4, W, 4);
+    else if (gravity === "up") ctx.fillRect(0, 0, W, 4);
+    else if (gravity === "left") ctx.fillRect(0, 0, 4, H);
+    else if (gravity === "right") ctx.fillRect(W - 4, 0, 4, H);
+
     // Player marker
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
