@@ -508,12 +508,26 @@
   }
 
   document.addEventListener("keydown", event => {
+    const tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+      if (event.key === "Enter" && !overlay.classList.contains("hidden")) {
+        event.preventDefault();
+        startButton.click();
+      }
+      return;
+    }
     const keyMap = {
       ArrowUp:"up", w:"up", W:"up",
       ArrowRight:"right", d:"right", D:"right",
       ArrowDown:"down", s:"down", S:"down",
       ArrowLeft:"left", a:"left", A:"left"
     };
+    if (event.key === "Enter" && !overlay.classList.contains("hidden")) {
+      event.preventDefault();
+      startButton.click();
+      return;
+    }
+    if (event.key === "r" || event.key === "R") { event.preventDefault(); defaultStart(); return; }
     if (event.code === "Space") { event.preventDefault(); togglePause(); return; }
     if (keyMap[event.key]) { event.preventDefault(); move(keyMap[event.key]); }
   });
