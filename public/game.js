@@ -10,6 +10,7 @@
   const levelPicker = document.getElementById("levelPicker");
   const playerNameInput = document.getElementById("playerNameInput");
   const startLevelSelect = document.getElementById("startLevelSelect");
+  const fieldBadge = document.getElementById("fieldBadge");
 
   const COLS = 14;
   const ROWS = 10;
@@ -151,8 +152,15 @@
 
   let grid, player, trail, crusts, level, score, lives, actions, gravity;
   let running = false, paused = false, finished = false;
+  let bestLevel = Math.max(1, Math.min(TOTAL_LEVELS, Number(localStorage.getItem("crucible_best_level")) || 1));
   let currentName = localStorage.getItem("crucible_player_name") || "Player";
   playerNameInput.value = currentName === "Player" ? "" : currentName;
+
+  function updateBestBadge() {
+    if (fieldBadge) {
+      fieldBadge.textContent = bestLevel > 1 ? `BEST STAGE · LV ${bestLevel}` : "FIELD TEST · 01";
+    }
+  }
 
   function getStageConfig(stage) {
     return LEVELS[Math.max(0, Math.min(TOTAL_LEVELS - 1, stage - 1))];
@@ -179,6 +187,11 @@
   function setupStage(stage) {
     const cfg = getStageConfig(stage);
     level = stage;
+    if (stage > bestLevel) {
+      bestLevel = stage;
+      localStorage.setItem("crucible_best_level", String(bestLevel));
+      updateBestBadge();
+    }
     grid = freshGrid();
     trail = [];
     actions = 0;
@@ -531,6 +544,7 @@
   startButton.onclick = defaultStart;
 
   // Draw a preview board before the first run.
+  updateBestBadge();
   populateLevelSelect();
   score = 0; lives = 3; setupStage(1);
   running = false;
