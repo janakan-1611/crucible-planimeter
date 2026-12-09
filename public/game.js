@@ -14,18 +14,15 @@
   const soundButton = document.getElementById("soundButton");
   const areaProgressFill = document.getElementById("areaProgressFill");
 
-  const COLS = 14;
-  const ROWS = 10;
+  const M = window.CRUCIBLE_MECHANICS;
+  const COLS = M.COLS;
+  const ROWS = M.ROWS;
   const CELL = 50;
   const W = COLS * CELL;
   const H = ROWS * CELL;
-  const EMPTY = 0, SAFE = 1, TRAIL = 2, CRUST = 3;
-  const DIRECTIONS = {
-    up: { x: 0, y: -1, label: "↑ UP" },
-    right: { x: 1, y: 0, label: "→ RIGHT" },
-    down: { x: 0, y: 1, label: "↓ DOWN" },
-    left: { x: -1, y: 0, label: "← LEFT" }
-  };
+  const EMPTY = M.EMPTY, SAFE = M.SAFE, TRAIL = M.TRAIL, CRUST = M.CRUST;
+  const DIRECTIONS = M.DIRECTIONS;
+  const isInside = M.isInside;
 
   const LEVELS = window.CRUCIBLE_LEVELS || [];
 
@@ -90,10 +87,7 @@
   }
 
   function freshGrid() {
-    const g = Array.from({ length: ROWS }, () => Array(COLS).fill(EMPTY));
-    for (let x = 0; x < COLS; x++) { g[0][x] = SAFE; g[ROWS - 1][x] = SAFE; }
-    for (let y = 0; y < ROWS; y++) { g[y][0] = SAFE; g[y][COLS - 1] = SAFE; }
-    return g;
+    return M.createFreshGrid();
   }
 
   function setupStage(stage) {
@@ -208,7 +202,6 @@
     ctx.fill();
   }
 
-  function isInside(x, y) { return x >= 0 && x < COLS && y >= 0 && y < ROWS; }
   function isSafe(x, y) { return isInside(x, y) && grid[y][x] === SAFE; }
 
   function move(dirName) {
@@ -252,56 +245,16 @@
 
   function closeTerritory() {
     // Flood-fill all empty regions. Regions without a crust are captured.
-    const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
-    let captured = 0;
-    for (let sy = 0; sy < ROWS; sy++) {
-      for (let sx = 0; sx < COLS; sx++) {
-        if (grid[sy][sx] !== EMPTY || visited[sy][sx]) continue;
-        const queue = [[sx, sy]], region = [];
-        visited[sy][sx] = true;
-        let hasCrust = false;
-        for (let i = 0; i < queue.length; i++) {
-          const [x,y] = queue[i];
-          region.push([x,y]);
-          for (const d of Object.values(DIRECTIONS)) {
-            const ax = x + d.x, ay = y + d.y;
-            if (!isInside(ax, ay) || visited[ay][ax]) continue;
-            if (grid[ay][ax] === CRUST) { hasCrust = true; continue; }
-            if (grid[ay][ax] === EMPTY) {
-              visited[ay][ax] = true;
-              queue.push([ax,ay]);
-            }
-          }
-        }
-        if (!hasCrust) {
-          region.forEach(([x,y]) => { grid[y][x] = SAFE; captured++; });
-        }
-      }
-    }
-    trail.forEach(({x,y}) => { grid[y][x] = SAFE; captured++; });
+    const captured = M.captureTerritory(grid, trail);
     trail = [];
     score += captured * 10;
     playTone(520, 0.11, "triangle", 0.07);
   }
 
   function rotateGravity() {
-    const order = ["down", "left", "up", "right"]; // clockwise turn from down is left in screen coordinates
-    gravity = order[(order.indexOf(gravity) + 1) % order.length];
-    const d = DIRECTIONS[gravity];
-    let hitTrail = false;
-    // Each crust attempts to drift one tile with gravity; blocked crusts remain in place.
-    crusts.forEach(c => {
-      const nx = c.x + d.x, ny = c.y + d.y;
-      if (!isInside(nx, ny)) return;
-      const cell = grid[ny][nx];
-      if (cell === EMPTY || cell === TRAIL) {
-        if (cell === TRAIL) hitTrail = true;
-        grid[c.y][c.x] = EMPTY;
-        c.x = nx; c.y = ny;
-        grid[c.y][c.x] = CRUST;
-      }
-    });
-    if (hitTrail || trail.some(t => crusts.some(c => c.x === t.x && c.y === t.y))) {
+    gravity = M.nextGravity(gravity);
+    const hit = M.driftCrusts(grid, crusts, gravity, trail);
+    if (hit) {
       loseLife();
     } else {
       playTone(220, 0.07, "sine", 0.04);
