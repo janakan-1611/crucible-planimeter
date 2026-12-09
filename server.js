@@ -11,6 +11,12 @@ function createApp(options = {}) {
   const app = express();
 
   app.use(express.json({ limit: "20kb" }));
+  app.use((err, _req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+      return res.status(400).json({ error: "Malformed JSON body." });
+    }
+    next(err);
+  });
   app.use(express.static(PUBLIC_DIR));
 
   app.get("/api/health", (_req, res) => {
