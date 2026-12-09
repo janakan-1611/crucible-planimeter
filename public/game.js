@@ -12,6 +12,7 @@
   const startLevelSelect = document.getElementById("startLevelSelect");
   const fieldBadge = document.getElementById("fieldBadge");
   const soundButton = document.getElementById("soundButton");
+  const areaProgressFill = document.getElementById("areaProgressFill");
 
   const COLS = 14;
   const ROWS = 10;
@@ -253,6 +254,10 @@
     const areaEl = document.getElementById("areaValue");
     areaEl.textContent = `${percent}% / ${targetPercent}%`;
     areaEl.classList.toggle("ok", safe / total >= cfg.target);
+    if (areaProgressFill) {
+      const ratio = Math.min(100, Math.round(((safe / total) / cfg.target) * 100));
+      areaProgressFill.style.width = `${ratio}%`;
+    }
     document.getElementById("scoreValue").textContent = score.toLocaleString();
     document.getElementById("livesValue").textContent = lives;
     document.getElementById("gravityValue").textContent = `${DIRECTIONS[gravity].label} · ${movesLeft}`;
