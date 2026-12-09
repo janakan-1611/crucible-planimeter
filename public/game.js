@@ -225,6 +225,8 @@
   }
 
   function draw() {
+    const cfg = getStageConfig(level || 1);
+    const shiftImminent = (cfg.gravityEvery - (actions % cfg.gravityEvery)) === 1;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#10151c";
     ctx.fillRect(0, 0, W, H);
@@ -239,8 +241,13 @@
           ctx.fillStyle = "#62dce9";
           ctx.fillRect(px + 3, py + 3, CELL - 6, 3);
         } else if (value === TRAIL) {
-          ctx.fillStyle = "#f5e6a4";
+          ctx.fillStyle = shiftImminent ? "#ffad59" : "#f5e6a4";
           ctx.fillRect(px + 8, py + 8, CELL - 16, CELL - 16);
+          if (shiftImminent) {
+            ctx.strokeStyle = "#ffe6b3";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(px + 6, py + 6, CELL - 12, CELL - 12);
+          }
         } else if (value === CRUST) {
           ctx.fillStyle = "#773b24";
           ctx.beginPath();
